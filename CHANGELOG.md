@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
 - First version of the NSW Rural Fire Service integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the Open-Meteo example and their scene entries, widget and tests from the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-nsw-rural-fire-service/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-nsw-rural-fire-service/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-nsw-rural-fire-service/releases/tag/v1.1.0
