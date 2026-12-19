@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the NSW Rural Fire Service integration, created from the Gladys JavaScript template.
+- Incidents of the public NSW RFS major incidents feed around your home: incident count, highest alert level and nearest distance sensors, with a radius and a minimum alert level in the configuration.
+- Scene triggers `new_incident` and `alert_level_raised`, scene action `refresh_incidents`, and the `incidents` dashboard widget.
+- "Test the NSW RFS feed" button in the configuration; descriptions and texts in English, French, German and Spanish; Australia only (`countries`), cloud transport.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked against its latest version (0.16.1, already in use).
+
+### Removed
+
+- The demo devices, the Open-Meteo example and their scene entries, widget and tests from the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-nsw-rural-fire-service/commits/main

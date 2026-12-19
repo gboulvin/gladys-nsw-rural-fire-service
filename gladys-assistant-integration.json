@@ -3,79 +3,188 @@
   "type": "device",
   "name": "NSW Rural Fire Service",
   "description": {
-    "en": "New South Wales Rural Fire Service incidents around your home",
-    "fr": "Intégration NSW Rural Fire Service pour Gladys Assistant.",
-    "de": "NSW Rural Fire Service-Integration für Gladys Assistant.",
-    "es": "Integración de NSW Rural Fire Service para Gladys Assistant."
+    "en": "NSW Rural Fire Service incidents around your home",
+    "fr": "Incidents du NSW Rural Fire Service autour de chez vous",
+    "de": "Einsätze des NSW Rural Fire Service rund um Ihr Zuhause",
+    "es": "Incidentes del NSW Rural Fire Service cerca de su casa"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-nsw-rural-fire-service:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-nsw-rural-fire-service/main/cover.png",
   "categories": ["environment"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["AU"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the public NSW Rural Fire Service major incidents feed: no account, no API key. Enter your home position and the radius to watch.",
+        "fr": "Lit le flux public des incidents majeurs du NSW Rural Fire Service : ni compte ni clé d'API. Indiquez la position de votre domicile et le rayon à surveiller.",
+        "de": "Liest den öffentlichen Feed der Großeinsätze des NSW Rural Fire Service: kein Konto, kein API-Schlüssel. Geben Sie Ihre Position und den Radius an.",
+        "es": "Lee el feed público de incidentes importantes del NSW Rural Fire Service: sin cuenta ni clave de API. Indique la posición de su casa y el radio a vigilar."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.rfs.nsw.gov.au/fire-information/fires-near-me",
+          "label": {
+            "en": "Fires Near Me",
+            "fr": "Fires Near Me",
+            "de": "Fires Near Me",
+            "es": "Fires Near Me"
+          }
         }
       ]
     },
     {
       "key": "latitude",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Latitude",
+        "fr": "Latitude",
+        "de": "Breitengrad",
+        "es": "Latitud"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Latitude of your home.",
+        "fr": "Latitude de votre domicile.",
+        "de": "Breitengrad Ihres Zuhauses.",
+        "es": "Latitud de su casa."
+      },
+      "placeholder": {
+        "en": "e.g. -33.8688",
+        "fr": "ex. -33.8688",
+        "de": "z. B. -33.8688",
+        "es": "p. ej. -33.8688"
+      },
       "required": true,
-      "default": 48.8566,
+      "default": -33.8688,
       "min": -90,
       "max": 90
     },
     {
       "key": "longitude",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Longitude",
+        "fr": "Longitude",
+        "de": "Längengrad",
+        "es": "Longitud"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Longitude of your home.",
+        "fr": "Longitude de votre domicile.",
+        "de": "Längengrad Ihres Zuhauses.",
+        "es": "Longitud de su casa."
+      },
+      "placeholder": {
+        "en": "e.g. 151.2093",
+        "fr": "ex. 151.2093",
+        "de": "z. B. 151.2093",
+        "es": "p. ej. 151.2093"
+      },
       "required": true,
-      "default": 2.3522,
+      "default": 151.2093,
       "min": -180,
       "max": 180
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "radius_km",
+      "type": "number",
+      "label": {
+        "en": "Radius (km)",
+        "fr": "Rayon (km)",
+        "de": "Radius (km)",
+        "es": "Radio (km)"
+      },
+      "description": {
+        "en": "Only incidents within this distance of your home are kept.",
+        "fr": "Seuls les incidents situés à cette distance de votre domicile sont conservés.",
+        "de": "Nur Einsätze innerhalb dieser Entfernung von Ihrem Zuhause werden berücksichtigt.",
+        "es": "Solo se conservan los incidentes a esta distancia de su casa."
+      },
       "required": false,
-      "default": "celsius",
+      "default": 50,
+      "min": 1,
+      "max": 2000
+    },
+    {
+      "key": "min_alert_level",
+      "type": "select",
+      "label": {
+        "en": "Minimum alert level",
+        "fr": "Niveau d'alerte minimal",
+        "de": "Mindest-Warnstufe",
+        "es": "Nivel de alerta mínimo"
+      },
+      "description": {
+        "en": "Ignore the incidents below this level.",
+        "fr": "Ignore les incidents sous ce niveau.",
+        "de": "Einsätze unterhalb dieser Stufe werden ignoriert.",
+        "es": "Ignora los incidentes por debajo de este nivel."
+      },
+      "required": false,
+      "default": "all",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "all",
+          "label": {
+            "en": "All incidents",
+            "fr": "Tous les incidents",
+            "de": "Alle Einsätze",
+            "es": "Todos los incidentes"
+          }
+        },
+        {
+          "value": "advice",
+          "label": {
+            "en": "Advice",
+            "fr": "Avis",
+            "de": "Hinweis",
+            "es": "Aviso"
+          }
+        },
+        {
+          "value": "watch_and_act",
+          "label": {
+            "en": "Watch and Act",
+            "fr": "Vigilance (Watch and Act)",
+            "de": "Achtung (Watch and Act)",
+            "es": "Atención (Watch and Act)"
+          }
+        },
+        {
+          "value": "emergency_warning",
+          "label": {
+            "en": "Emergency Warning",
+            "fr": "Alerte d'urgence",
+            "de": "Notfallwarnung",
+            "es": "Alerta de emergencia"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the feed is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du flux, en secondes (une minute minimum).",
+        "de": "Wie oft der Feed gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del feed, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +194,369 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_feed",
+      "label": {
+        "en": "Test the NSW RFS feed",
+        "fr": "Tester le flux NSW RFS",
+        "de": "NSW-RFS-Feed testen",
+        "es": "Probar el feed de NSW RFS"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_incident",
+      "label": {
+        "en": "New incident nearby",
+        "fr": "Nouvel incident à proximité",
+        "de": "Neuer Einsatz in der Nähe",
+        "es": "Nuevo incidente cercano"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An incident appeared within your radius.",
+        "fr": "Un incident est apparu dans votre rayon.",
+        "de": "Ein Einsatz ist in Ihrem Radius aufgetaucht.",
+        "es": "Ha aparecido un incidente en su radio."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "alert_level",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Alert level",
+            "fr": "Niveau d'alerte",
+            "de": "Warnstufe",
+            "es": "Nivel de alerta"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "not_applicable",
+              "label": {
+                "en": "Not applicable",
+                "fr": "Non applicable",
+                "de": "Nicht zutreffend",
+                "es": "No aplicable"
+              }
+            },
+            {
+              "value": "advice",
+              "label": {
+                "en": "Advice",
+                "fr": "Avis",
+                "de": "Hinweis",
+                "es": "Aviso"
+              }
+            },
+            {
+              "value": "watch_and_act",
+              "label": {
+                "en": "Watch and Act",
+                "fr": "Vigilance (Watch and Act)",
+                "de": "Achtung (Watch and Act)",
+                "es": "Atención (Watch and Act)"
+              }
+            },
+            {
+              "value": "emergency_warning",
+              "label": {
+                "en": "Emergency Warning",
+                "fr": "Alerte d'urgence",
+                "de": "Notfallwarnung",
+                "es": "Alerta de emergencia"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Incident name",
+            "fr": "Nom de l'incident",
+            "de": "Name des Einsatzes",
+            "es": "Nombre del incidente"
+          }
+        },
+        {
+          "key": "alert_level",
+          "type": "string",
+          "label": {
+            "en": "Alert level",
+            "fr": "Niveau d'alerte",
+            "de": "Warnstufe",
+            "es": "Nivel de alerta"
+          }
+        },
+        {
+          "key": "distance_km",
+          "type": "number",
+          "label": {
+            "en": "Distance (km)",
+            "fr": "Distance (km)",
+            "de": "Entfernung (km)",
+            "es": "Distancia (km)"
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Incident type",
+            "fr": "Type d'incident",
+            "de": "Art des Einsatzes",
+            "es": "Tipo de incidente"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "size",
+          "type": "string",
+          "label": {
+            "en": "Size",
+            "fr": "Taille",
+            "de": "Größe",
+            "es": "Tamaño"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alert_level_raised",
+      "label": {
+        "en": "Alert level raised",
+        "fr": "Niveau d'alerte relevé",
+        "de": "Warnstufe erhöht",
+        "es": "Nivel de alerta elevado"
+      },
+      "description": {
+        "en": "The alert level of an incident nearby went up.",
+        "fr": "Le niveau d'alerte d'un incident proche a augmenté.",
+        "de": "Die Warnstufe eines nahen Einsatzes ist gestiegen.",
+        "es": "Ha subido el nivel de alerta de un incidente cercano."
+      },
+      "fields": [
+        {
+          "key": "alert_level",
+          "type": "multi_select",
+          "label": {
+            "en": "New alert level",
+            "fr": "Nouveau niveau d'alerte",
+            "de": "Neue Warnstufe",
+            "es": "Nuevo nivel de alerta"
+          },
+          "options": [
+            {
+              "value": "not_applicable",
+              "label": {
+                "en": "Not applicable",
+                "fr": "Non applicable",
+                "de": "Nicht zutreffend",
+                "es": "No aplicable"
+              }
+            },
+            {
+              "value": "advice",
+              "label": {
+                "en": "Advice",
+                "fr": "Avis",
+                "de": "Hinweis",
+                "es": "Aviso"
+              }
+            },
+            {
+              "value": "watch_and_act",
+              "label": {
+                "en": "Watch and Act",
+                "fr": "Vigilance (Watch and Act)",
+                "de": "Achtung (Watch and Act)",
+                "es": "Atención (Watch and Act)"
+              }
+            },
+            {
+              "value": "emergency_warning",
+              "label": {
+                "en": "Emergency Warning",
+                "fr": "Alerte d'urgence",
+                "de": "Notfallwarnung",
+                "es": "Alerta de emergencia"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Incident name",
+            "fr": "Nom de l'incident",
+            "de": "Name des Einsatzes",
+            "es": "Nombre del incidente"
+          }
+        },
+        {
+          "key": "alert_level",
+          "type": "string",
+          "label": {
+            "en": "Alert level",
+            "fr": "Niveau d'alerte",
+            "de": "Warnstufe",
+            "es": "Nivel de alerta"
+          }
+        },
+        {
+          "key": "distance_km",
+          "type": "number",
+          "label": {
+            "en": "Distance (km)",
+            "fr": "Distance (km)",
+            "de": "Entfernung (km)",
+            "es": "Distancia (km)"
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Incident type",
+            "fr": "Type d'incident",
+            "de": "Art des Einsatzes",
+            "es": "Tipo de incidente"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "size",
+          "type": "string",
+          "label": {
+            "en": "Size",
+            "fr": "Taille",
+            "de": "Größe",
+            "es": "Tamaño"
+          }
+        },
+        {
+          "key": "previous_alert_level",
+          "type": "string",
+          "label": {
+            "en": "Previous alert level",
+            "fr": "Niveau d'alerte précédent",
+            "de": "Vorherige Warnstufe",
+            "es": "Nivel de alerta anterior"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_incidents",
+      "label": {
+        "en": "Refresh the incidents",
+        "fr": "Actualiser les incidents",
+        "de": "Einsätze aktualisieren",
+        "es": "Actualizar los incidentes"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the feed now and return what is around home.",
+        "fr": "Lit le flux maintenant et renvoie ce qui est autour de chez vous.",
+        "de": "Liest den Feed jetzt und liefert, was in der Nähe ist.",
+        "es": "Lee el feed ahora y devuelve lo que hay cerca de casa."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "incident_count",
+          "type": "number",
+          "label": {
+            "en": "Incidents nearby",
+            "fr": "Incidents à proximité",
+            "de": "Einsätze in der Nähe",
+            "es": "Incidentes cercanos"
+          }
+        },
+        {
+          "key": "highest_alert_level",
+          "type": "number",
+          "label": {
+            "en": "Highest alert level (0 to 3)",
+            "fr": "Niveau d'alerte maximal (0 à 3)",
+            "de": "Höchste Warnstufe (0 bis 3)",
+            "es": "Nivel de alerta máximo (0 a 3)"
+          }
+        },
+        {
+          "key": "nearest_km",
+          "type": "number",
+          "label": {
+            "en": "Nearest incident (km, -1 if none)",
+            "fr": "Incident le plus proche (km, -1 si aucun)",
+            "de": "Nächster Einsatz (km, -1 falls keiner)",
+            "es": "Incidente más cercano (km, -1 si ninguno)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "incidents",
+      "label": {
+        "en": "Fire incidents",
+        "fr": "Incidents d'incendie",
+        "de": "Brandeinsätze",
+        "es": "Incidentes de incendio"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Incidents near home: count, nearest, highest alert level and list.",
+        "fr": "Incidents près de chez vous : nombre, plus proche, niveau d'alerte et liste.",
+        "de": "Einsätze in der Nähe: Anzahl, nächster, Warnstufe und Liste.",
+        "es": "Incidentes cerca de casa: número, más cercano, nivel de alerta y lista."
+      },
+      "icon": "flame",
+      "action_timeout_seconds": 30
     }
   ]
 }
