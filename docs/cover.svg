@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3150f"/>
+      <stop offset="1" stop-color="#5c0a07"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f26a00"/>
+      <stop offset="1" stop-color="#ffd200"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="250" r="150" fill="none" stroke="#ffd200" stroke-opacity="0.25" stroke-width="3" stroke-dasharray="10 10"/>
+  <circle cx="400" cy="250" r="100" fill="none" stroke="#ffd200" stroke-opacity="0.2" stroke-width="3"/>
+  <path d="M400 110 C 430 170 495 200 480 285 C 472 335 440 365 400 365 C 360 365 328 335 320 285 C 315 245 340 225 355 195 C 360 225 380 235 385 225 C 395 205 385 150 400 110 Z" fill="url(#flame)"/>
+  <path d="M400 235 C 415 265 445 280 438 318 C 434 340 418 352 400 352 C 382 352 366 340 362 318 C 358 295 378 285 385 262 C 392 270 398 262 400 235 Z" fill="#fff3b0" fill-opacity="0.9"/>
+  <text x="400" y="430" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="bold" fill="#ffffff" text-anchor="middle">NSW Rural Fire Service</text>
+  <text x="400" y="475" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffd200" text-anchor="middle">Incidents around your home</text>
+</svg>
